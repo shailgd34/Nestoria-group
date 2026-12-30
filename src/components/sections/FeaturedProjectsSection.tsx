@@ -267,7 +267,7 @@ export function FeaturedProjectsSection() {
               type="button"
               onClick={handlePrev}
               aria-label="Previous projects"
-              className="group absolute top-[190px] left-3 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-foreground/20 bg-background/95 text-foreground backdrop-blur-xs transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background sm:top-[200px] lg:top-[230px] lg:-left-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              className="group absolute top-[210px] left-3 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-foreground/20 bg-background/95 text-foreground backdrop-blur-xs transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background sm:top-[220px] lg:top-[250px] lg:-left-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
             >
               <ArrowLeft
                 className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5"
@@ -279,7 +279,7 @@ export function FeaturedProjectsSection() {
               type="button"
               onClick={handleNext}
               aria-label="Next projects"
-              className="group absolute top-[190px] right-3 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-foreground/20 bg-background/95 text-foreground backdrop-blur-xs transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background sm:top-[200px] lg:top-[230px] lg:-right-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              className="group absolute top-[210px] right-3 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-foreground/20 bg-background/95 text-foreground backdrop-blur-xs transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background sm:top-[220px] lg:top-[250px] lg:-right-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
             >
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
@@ -310,7 +310,7 @@ export function FeaturedProjectsSection() {
                   style={{ width: `${100 / total}%` }}
                   className="group flex shrink-0 flex-col px-0 sm:px-3.5 first:sm:pl-0 last:sm:pr-0 lg:px-4"
                 >
-                  {/* Equal height on side images (460px); center card 20px shorter (440px) on desktop */}
+                  {/* Equal height on side images (500px); center card 20px shorter (480px) on desktop */}
                   <div className="relative overflow-hidden bg-background-alt">
                     <Link
                       href={`/projects/${project.slug}`}
@@ -319,8 +319,8 @@ export function FeaturedProjectsSection() {
                     >
                       <div
                         data-project-mask
-                        className={`relative h-[380px] overflow-hidden sm:h-[400px] transition-[height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          isCenterCard ? 'lg:h-[440px]' : 'lg:h-[460px]'
+                        className={`relative h-[420px] overflow-hidden sm:h-[440px] transition-[height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isCenterCard ? 'lg:h-[480px]' : 'lg:h-[500px]'
                         }`}
                       >
                         <MediaImage

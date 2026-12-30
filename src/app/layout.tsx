@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
 };
 
-const INTRO_PREPAINT_SCRIPT = `(function(){try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-intro-pending','true');document.documentElement.setAttribute('data-hero-pending','true');}}catch(e){}})();`;
+const INTRO_PREPAINT_SCRIPT = `(function(){try{if(!localStorage.getItem('${INTRO_SEEN_STORAGE_KEY}')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-intro-pending','true');document.documentElement.setAttribute('data-hero-pending','true');}}catch(e){}})();`;
 
 export default function RootLayout({
   children,

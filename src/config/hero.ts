@@ -70,9 +70,9 @@ export const heroConfig: HeroContentConfig = {
   nextSectionSelector: '#foundation-overview',
   media: {
     videoSrc: '/videos/heroVideo04.mp4',
-    avifSrc: '/images/hero-corridor.avif',
-    posterSrc: '/images/chicago-night-panorama.jpg',
-    mobileImageSrc: '/images/chicago-night-panorama.jpg',
+    avifSrc: undefined,
+    posterSrc: undefined,
+    mobileImageSrc: undefined,
     modalVideoSrc: undefined,
     alt: 'Illustrative aerial drone footage of a modern high-rise skyline and urban development',
     illustrativeNotice:

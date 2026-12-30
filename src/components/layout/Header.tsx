@@ -56,8 +56,8 @@ export function Header({ className }: HeaderProps) {
         isTransparent
           ? 'border-b border-inverse/30 bg-gradient-to-b from-black/60 via-black/30 to-transparent'
           : isScrolled
-            ? 'border-b border-border/80 bg-background/75 backdrop-blur-xl backdrop-saturate-150 shadow-[0_6px_28px_-12px_rgba(9,27,74,0.14)]'
-            : 'border-b border-border bg-background/95 backdrop-blur-md',
+            ? 'border-b border-border bg-background shadow-[var(--token-shadow-hairline)]'
+            : 'border-b border-border bg-background',
         className
       )}
     >

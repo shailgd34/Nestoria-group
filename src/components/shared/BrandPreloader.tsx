@@ -22,9 +22,17 @@ function clearPendingAttributes() {
   document.documentElement.removeAttribute('data-hero-pending');
 }
 
-function writeSessionSeenFlag(storageKey: string) {
+function readSeenFlag(storageKey: string): boolean {
   try {
-    window.sessionStorage.setItem(storageKey, '1');
+    return window.localStorage.getItem(storageKey) !== null;
+  } catch {
+    return false;
+  }
+}
+
+function writeSeenFlag(storageKey: string) {
+  try {
+    window.localStorage.setItem(storageKey, '1');
   } catch {
     // Ignore storage quota or privacy-mode errors so site access is never blocked.
   }
@@ -117,7 +125,7 @@ export function BrandPreloader({
       if (completed) return;
       completed = true;
       if (rafId) window.cancelAnimationFrame(rafId);
-      writeSessionSeenFlag(storageKey);
+      writeSeenFlag(storageKey);
       clearPendingAttributes();
       triggerHero(animateHero);
       start();
@@ -126,8 +134,12 @@ export function BrandPreloader({
       });
     };
 
-    // Preview mode: replay on every load/refresh so full animation can be inspected
-    if (prefersReducedMotion) {
+    const alreadySeen = readSeenFlag(storageKey);
+
+    if (alreadySeen || prefersReducedMotion) {
+      if (prefersReducedMotion && !alreadySeen) {
+        writeSeenFlag(storageKey);
+      }
       finishPreloader(false);
       return;
     }
@@ -141,9 +153,9 @@ export function BrandPreloader({
     stop();
 
     const startTime = performance.now();
-    const minDisplayMs = 3400;
-    const targetMaxMs = 4200;
-    let targetProgress = 18;
+    const minDisplayMs = 1000;
+    const targetMaxMs = 1850;
+    let targetProgress = 24;
     let displayedProgress = 0;
     let exitStarted = false;
 
@@ -208,7 +220,7 @@ export function BrandPreloader({
 
     const hardStopTimer = window.setTimeout(() => {
       finishPreloader(false);
-    }, 6200);
+    }, 2600);
 
     const runCurtainExit = () => {
       if (exitStarted || completed) return;
@@ -279,7 +291,7 @@ export function BrandPreloader({
       // Non-blocking fallback
     }
 
-    // Smoothly pace percentage & wordmark fill across ~3.5-4.2s preview window
+    // Smoothly pace percentage & wordmark fill across 1–2s
     const tick = (now: number) => {
       if (completed) return;
       const elapsed = now - startTime;
@@ -288,12 +300,13 @@ export function BrandPreloader({
         assetStatus.fonts && assetStatus.windowLoad && assetStatus.heroVideo;
 
       const timeProgress = Math.min(100, (elapsed / minDisplayMs) * 100);
-      const effectiveTarget = allReady
-        ? timeProgress
-        : Math.min(targetProgress, timeProgress);
+      const effectiveTarget =
+        allReady && elapsed >= minDisplayMs
+          ? 100
+          : Math.max(targetProgress, Math.min(96, timeProgress));
 
-      displayedProgress += (effectiveTarget - displayedProgress) * 0.1;
-      if (effectiveTarget >= 99.5 && displayedProgress > 99) {
+      displayedProgress += (effectiveTarget - displayedProgress) * 0.16;
+      if (effectiveTarget === 100 && displayedProgress > 98.5) {
         displayedProgress = 100;
       }
 
@@ -387,7 +400,7 @@ export function BrandPreloader({
 
           <div
             aria-hidden="true"
-            className="relative w-full text-center font-sans font-semibold uppercase tracking-[-0.045em] leading-[0.84] text-[clamp(3.2rem,14vw,13.5rem)]"
+            className="relative text-center font-sans font-semibold uppercase tracking-[0.04em] leading-[0.9] text-[clamp(1.75rem,4.5vw,3.75rem)]"
           >
             {/* Base ghosted architectural wordmark */}
             <span className="block text-inverse/14">{wordmark}</span>

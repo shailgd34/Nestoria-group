@@ -247,22 +247,35 @@ export function InvestmentCTA() {
           })}
         </div>
 
-        {/* Trust Information — Centered Capitalized Marquee */}
+        {/* Trust Information — 3 Separate Spaced Items in Smooth Marquee */}
         <div className="mt-8 overflow-hidden border-t border-inverse/15 pt-5">
           {prefersReducedMotion ? (
-            <p className="text-center text-xs font-normal tracking-[0.06em] text-inverse/80 uppercase sm:text-[13px]">
-              Government-Sanctioned Town Planning · Legally Registered Projects · Free Pickup And Drop
-            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-2 text-xs font-normal tracking-[0.08em] text-inverse/80 uppercase sm:text-[13px]">
+              <span>Government-Sanctioned Town Planning</span>
+              <span>Legally Registered Projects</span>
+              <span>Free Pickup And Drop</span>
+            </div>
           ) : (
-            <div className="flex w-max animate-[cta-marquee_26s_linear_infinite] items-center hover:[animation-play-state:paused]">
-              {Array.from({ length: 4 }).map((_, idx) => (
-                <span
-                  key={idx}
-                  aria-hidden={idx > 0 ? true : undefined}
-                  className="shrink-0 pr-10 text-xs font-normal tracking-[0.08em] text-inverse/80 uppercase sm:text-[13px]"
+            <div className="flex w-max animate-[cta-marquee_28s_linear_infinite] items-center hover:[animation-play-state:paused]">
+              {[0, 1].map((copyIdx) => (
+                <div
+                  key={copyIdx}
+                  aria-hidden={copyIdx > 0 ? true : undefined}
+                  className="flex shrink-0 items-center gap-14 pr-14 sm:gap-20 sm:pr-20 lg:gap-28 lg:pr-28"
                 >
-                  Government-Sanctioned Town Planning · Legally Registered Projects · Free Pickup And Drop ·
-                </span>
+                  <span className="text-xs font-normal tracking-[0.08em] text-inverse/80 uppercase sm:text-[13px]">
+                    Government-Sanctioned Town Planning
+                  </span>
+                  <span className="h-1 w-1 shrink-0 rounded-full bg-inverse/45" aria-hidden="true" />
+                  <span className="text-xs font-normal tracking-[0.08em] text-inverse/80 uppercase sm:text-[13px]">
+                    Legally Registered Projects
+                  </span>
+                  <span className="h-1 w-1 shrink-0 rounded-full bg-inverse/45" aria-hidden="true" />
+                  <span className="text-xs font-normal tracking-[0.08em] text-inverse/80 uppercase sm:text-[13px]">
+                    Free Pickup And Drop
+                  </span>
+                  <span className="h-1 w-1 shrink-0 rounded-full bg-inverse/45" aria-hidden="true" />
+                </div>
               ))}
             </div>
           )}

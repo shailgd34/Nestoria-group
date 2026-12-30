@@ -325,7 +325,7 @@ export function HeroSection() {
       <section
         ref={sectionRef}
         aria-label="Nestoria Group — Dholera Smart City Hero"
-        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-secondary text-inverse"
+        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-foreground text-inverse"
       >
         <div
           ref={revealWrapperRef}
@@ -376,7 +376,7 @@ export function HeroSection() {
                   />
                 </picture>
               ) : (
-                <div className="relative h-full w-full bg-secondary" />
+                <div className="relative h-full w-full bg-foreground" />
               )}
             </div>
 
