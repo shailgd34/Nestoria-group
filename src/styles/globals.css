@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-primary: var(--token-color-primary);
+  --color-primary-hover: var(--token-color-primary-hover);
+  --color-secondary: var(--token-color-secondary);
+  --color-secondary-hover: var(--token-color-secondary-hover);
+  --color-foreground: var(--token-color-foreground);
+  --color-foreground-hover: var(--token-color-foreground-hover);
+  --color-foreground-muted: var(--token-color-foreground-muted);
+  --color-foreground-subtle: var(--token-color-foreground-subtle);
+  --color-background: var(--token-color-background);
+  --color-background-alt: var(--token-color-background-alt);
+  --color-border: var(--token-color-border);
+  --color-inverse: var(--token-color-inverse);
+  --color-inverse-muted: var(--token-color-inverse-muted);
+  --color-inverse-border: var(--token-color-inverse-border);
+  --color-danger: var(--token-color-danger);
+  --background-image-brand-gradient: var(--token-gradient-brand);
+  --font-sans: var(--token-font-sans);
+  --radius-none: var(--token-radius-none);
+  --radius-subtle: var(--token-radius-subtle);
+}
+
+@layer base {
+  html {
+    background-color: var(--token-color-background);
+    color: var(--token-color-foreground);
+    font-family: var(--token-font-sans);
+    font-weight: var(--token-weight-regular);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--token-color-background);
+    color: var(--token-color-foreground);
+    font-family: var(--token-font-sans);
+    font-weight: var(--token-weight-regular);
+    line-height: var(--token-text-body-lh);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--token-color-primary);
+    color: var(--token-color-inverse);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--token-color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Lenis smooth scroll base contract */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Skip link accessibility */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  background-color: var(--token-color-foreground);
+  color: var(--token-color-inverse);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: var(--token-weight-medium);
+  transition: top var(--token-duration-fast) var(--token-ease-architectural);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* First-visit preloader pre-paint contract (zero flash on returning visits) */
+.brand-preloader-overlay {
+  display: none;
+}
+
+html[data-intro-pending="true"] body {
+  overflow: hidden;
+}
+
+html[data-intro-pending="true"] .brand-preloader-overlay {
+  display: flex;
+}
+
+html[data-hero-pending="true"] [data-hero-reveal] {
+  opacity: 0;
+}

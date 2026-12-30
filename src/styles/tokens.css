@@ -1,0 +1,104 @@
+:root {
+  /* Brand Colors — Single Source of Truth */
+  --token-color-primary: #133C8C;
+  --token-color-primary-hover: #0E2E6B;
+  --token-color-secondary: #091B4A;
+  --token-color-secondary-hover: #0D2666;
+  --token-color-foreground: #0B0B0B;
+  --token-color-foreground-hover: #1C1C1C;
+  --token-color-background: #FFFFFF;
+  --token-color-background-alt: #F5F6F8;
+  --token-color-border: #E2E6ED;
+
+  /* Semantic Palette Derivations */
+  --token-color-foreground-muted: rgba(11, 11, 11, 0.72);
+  --token-color-foreground-subtle: rgba(11, 11, 11, 0.56);
+  --token-color-inverse: #FFFFFF;
+  --token-color-inverse-muted: rgba(255, 255, 255, 0.78);
+  --token-color-inverse-border: rgba(255, 255, 255, 0.16);
+  --token-color-focus-ring: #133C8C;
+  --token-color-danger: #9B1C1C;
+
+  /* Brand Gradients — Single Source of Truth */
+  --token-gradient-brand: linear-gradient(180deg, #091B4A 0%, #133C8C 100%);
+
+  /* Typography */
+  --token-font-sans: var(--font-host-grotesk), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --token-weight-regular: 400;
+  --token-weight-medium: 500;
+
+  /* Responsive Typography Scale */
+  --token-text-display-size: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --token-text-display-lh: 1.04;
+  --token-text-display-ls: -0.025em;
+
+  --token-text-h1-size: clamp(2.125rem, 1.65rem + 2.1vw, 3.5rem);
+  --token-text-h1-lh: 1.08;
+  --token-text-h1-ls: -0.02em;
+
+  --token-text-h2-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.625rem);
+  --token-text-h2-lh: 1.14;
+  --token-text-h2-ls: -0.018em;
+
+  --token-text-h3-size: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  --token-text-h3-lh: 1.22;
+  --token-text-h3-ls: -0.012em;
+
+  --token-text-h4-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --token-text-h4-lh: 1.3;
+  --token-text-h4-ls: -0.008em;
+
+  --token-text-body-lg-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --token-text-body-lg-lh: 1.55;
+  --token-text-body-lg-ls: -0.004em;
+
+  --token-text-body-size: 1rem;
+  --token-text-body-lh: 1.6;
+  --token-text-body-ls: 0em;
+
+  --token-text-body-sm-size: 0.875rem;
+  --token-text-body-sm-lh: 1.55;
+  --token-text-body-sm-ls: 0em;
+
+  --token-text-caption-size: 0.75rem;
+  --token-text-caption-lh: 1.45;
+  --token-text-caption-ls: 0.02em;
+
+  --token-text-overline-size: 0.75rem;
+  --token-text-overline-lh: 1.35;
+  --token-text-overline-ls: 0.12em;
+
+  /* Layout & Spacing */
+  --token-container-narrow: 48rem;
+  --token-container-default: 80rem;
+  --token-container-wide: 90rem;
+  --token-gutter: clamp(1.25rem, 1rem + 2vw, 3rem);
+
+  --token-section-sm: clamp(2.5rem, 2rem + 2vw, 4rem);
+  --token-section-md: clamp(3.5rem, 2.75rem + 3vw, 6rem);
+  --token-section-lg: clamp(5rem, 3.75rem + 4.5vw, 8.5rem);
+  --token-section-xl: clamp(6.5rem, 4.5rem + 6vw, 11rem);
+
+  /* Architectural Geometry & Elevation */
+  --token-radius-none: 0px;
+  --token-radius-subtle: 2px;
+  --token-shadow-none: none;
+  --token-shadow-hairline: 0 1px 0 0 rgba(11, 11, 11, 0.06);
+  --token-shadow-overlay: 0 24px 64px -16px rgba(9, 27, 74, 0.18);
+
+  /* Motion Durations */
+  --token-duration-fast: 180ms;
+  --token-duration-base: 420ms;
+  --token-duration-slow: 720ms;
+  --token-duration-cinematic: 1050ms;
+  --token-ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --token-duration-fast: 0ms;
+    --token-duration-base: 0ms;
+    --token-duration-slow: 0ms;
+    --token-duration-cinematic: 0ms;
+  }
+}
